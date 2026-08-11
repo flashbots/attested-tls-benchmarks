@@ -14,6 +14,10 @@ def main() -> None:
         default="quote_serialization",
         help="Output file prefix without extension (default: quote_serialization)",
     )
+    parser.add_argument(
+        "--label",
+        help="Display label used in both chart titles (default: CSV benchmark/workload values)",
+    )
     args = parser.parse_args()
 
     df = pd.read_csv(args.csv_path).sort_values("concurrency")
@@ -22,6 +26,9 @@ def main() -> None:
 
     benchmark = str(df["benchmark"].iloc[0]) if "benchmark" in df.columns else "benchmark"
     workload = str(df["workload"].iloc[0]) if "workload" in df.columns else "workload"
+    if args.label:
+        benchmark = args.label
+        workload = args.label
 
     fig, ax = plt.subplots(1, 2, figsize=(12, 4))
 
